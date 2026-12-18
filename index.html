@@ -331,6 +331,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
 .ag-luz:hover svg,.ag-luz input:checked~.ag-des svg{opacity:1}
 .ag-tipos .ag-luz-f{aspect-ratio:1}
 .ag-tipos img{object-position:50% 22%}
+.ag-dica{margin:-4px 0 12px;color:var(--ink-soft);font-size:15px;line-height:1.5}
 .ag-tipos .ag-perto{object-position:50% 0;transform:scale(1.55);transform-origin:46% 14%;filter:none}
 .ag-luz-n b{display:block;font-weight:600}
 .ag-luz-n small{display:block;font-size:14px;font-weight:400;color:var(--ink-soft)}
@@ -598,10 +599,11 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
         <h2 tabindex="-1" data-en="I’d like to get to know you">Quero te conhecer</h2>
         <p class="ag-intro" data-en="Share only what you feel comfortable sharing.">Conte só o que se sentir bem em contar.</p>
         <div class="ag-q" data-q="nome"><label class="ag-t" for="ag-nome"><span data-en="What’s your name?">Como você se chama?</span></label><input id="ag-nome" name="nome" type="text" maxlength="80" required autocomplete="given-name"></div>
+        <div class="ag-q" id="ag-parq" hidden data-q="par"><label class="ag-t" for="ag-par"><span data-en="And what’s your partner’s name?">E como se chama seu par?</span> <small data-en="(optional)">(opcional)</small></label><input id="ag-par" name="par" type="text" maxlength="80" disabled autocomplete="off"></div>
         <fieldset class="ag-q" data-q="idade"><legend class="ag-t"><span data-en="Is everyone being photographed 18 or older?">Quem vai ser fotografado tem 18 anos ou mais?</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="idade" value="sim" required><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="idade" value="nao" required><span data-en="No">Não</span></label></div><div class="ag-note" id="ag-menor" hidden><p data-en="In that case, a parent or legal guardian fills this in, authorizes the session and attends it.">Nesse caso, quem preenche é o pai, a mãe ou o responsável legal, que também autoriza e acompanha o ensaio.</p></div></fieldset>
         <div class="ag-q" id="ag-resp" hidden data-q="responsavel"><label class="ag-t" for="ag-responsavel"><span data-en="Guardian’s name">Nome do responsável</span></label><input id="ag-responsavel" name="responsavel" type="text" maxlength="80" disabled required autocomplete="name"></div>
         <fieldset class="ag-q" data-q="antes"><legend class="ag-t"><span data-en="Have you done a photo session before?">Já fez um ensaio antes?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="antes" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="antes" value="nao"><span data-en="No, this is my first">Não, será o primeiro</span></label></div></fieldset>
-        <div class="ag-q" data-q="sobre"><label class="ag-t" for="ag-sobre"><span data-en="Tell me who you are and what you enjoy">Me conta quem é você e do que gosta</span> <small data-en="(optional)">(opcional)</small></label><textarea id="ag-sobre" name="sobre" rows="3" maxlength="600"></textarea></div>
+        <div class="ag-q" data-q="sobre"><label class="ag-t" for="ag-sobre"><span data-en="Tell me who you are and what you enjoy">Me conta quem é você e do que gosta</span> <small data-en="(optional)">(opcional)</small></label><p class="ag-dica" id="ag-sobre-d" data-en="It could be your work, a song, a hobby, whatever makes you feel good.">Pode ser seu trabalho, uma música, um hobby, o que te faz bem.</p><textarea id="ag-sobre" aria-describedby="ag-sobre-d" name="sobre" rows="3" maxlength="600"></textarea></div>
       </section>
       <section class="ag-step" data-step="3" hidden>
         <h2 tabindex="-1" data-en="How do you picture yourself?">Como você se imagina na foto?</h2>
@@ -851,7 +853,8 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   /* menor de 18 não vê nenhum look; lingerie e fantasia só aparecem em ensaio de estúdio */
   function regras(){
     var idade=form.querySelector('[name=idade]:checked'), tipo=form.querySelector('[name=tipo]:checked');
-    var menor=!!idade&&idade.value==='nao', estudio=!!tipo&&tipo.value==='estudio';
+    var menor=!!idade&&idade.value==='nao', estudio=!!tipo&&tipo.value==='estudio', casal=!!tipo&&tipo.value==='casal';
+    id('ag-parq').hidden=!casal; id('ag-par').disabled=!casal;
     id('ag-menor').hidden=!menor; id('ag-resp').hidden=!menor; id('ag-responsavel').disabled=!menor;
     all('[data-adulto]').forEach(function(f){f.hidden=menor});
     all('[data-menor]').forEach(function(f){f.hidden=!menor});
