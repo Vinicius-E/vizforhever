@@ -361,7 +361,6 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   .ag-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
   .ag-photo{display:block;position:relative;overflow:hidden;min-height:0;background:#050505}
   .ag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .7s var(--ease)}
-  .ag-photo img.off{filter:brightness(.1)}
   .ag-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--black))}
 }
 </style>
@@ -603,7 +602,6 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       <section class="ag-step" data-step="3" hidden>
         <h2 tabindex="-1" data-en="How do you picture yourself?">Como você se imagina na foto?</h2>
         <p class="ag-intro" data-en="My work is intimate and minimalist. Choose what feels most like you.">Meu trabalho é íntimo e minimalista. Escolha o que mais parece com você.</p>
-        <fieldset class="ag-q" data-q="luz"><legend class="ag-t"><span data-en="Which light feels like you?">Qual luz parece com você?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-luzes"><label class="ag-luz"><input type="radio" name="luz" value="baixa" data-img="img/pf-hadassa-5597-960.webp"><span class="ag-luz-f"><img src="img/pf-hadassa-5597-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Low and dramatic">Baixa e dramática</span></label><label class="ag-luz"><input type="radio" name="luz" value="suave" data-img="img/pf-jenifer-2290-960.webp"><span class="ag-luz-f"><img src="img/pf-jenifer-2290-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Soft and close">Suave e próxima</span></label><label class="ag-luz"><input type="radio" name="luz" value="pb" data-img="img/pf-taiana-6465-960.webp"><span class="ag-luz-f"><img src="img/pf-taiana-6465-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Black and white">Preto e branco</span></label><label class="ag-luz"><input type="radio" name="luz" value="natural" data-img="img/pf-taiana-1868-960.webp"><span class="ag-luz-f"><img src="img/pf-taiana-1868-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Natural, outdoors">Natural, ao ar livre</span></label></div></fieldset>
         <fieldset class="ag-q" data-q="sentir"><legend class="ag-t"><span data-en="How do you want to feel when you see yourself?">Como quer se sentir ao se ver?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="sentir" value="forca"><span data-en="Strong">Com força</span></label><label class="ag-opt"><input type="radio" name="sentir" value="serenidade"><span data-en="Serene">Com serenidade</span></label><label class="ag-opt"><input type="radio" name="sentir" value="elegancia"><span data-en="Elegant">Com elegância</span></label><label class="ag-opt"><input type="radio" name="sentir" value="misterio"><span data-en="Mysterious">Com mistério</span></label><label class="ag-opt"><input type="radio" name="sentir" value="natural"><span data-en="Naturally me">Do meu jeito natural</span></label></div></fieldset>
         <div class="ag-q" data-q="falta"><label class="ag-t" for="ag-falta"><span data-en="What must your session include?">O que não pode faltar no seu ensaio?</span> <small data-en="(optional)">(opcional)</small></label><textarea id="ag-falta" name="falta" rows="3" maxlength="600"></textarea></div>
       </section>
@@ -802,7 +800,6 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   function L(){return en()?M.en:M.pt}
   function idioma(){all('[data-en]').forEach(function(el){if(!el.hasAttribute('data-pt')) el.setAttribute('data-pt',el.textContent); el.textContent=el.getAttribute(en()?'data-en':'data-pt')}); id('ag-close').setAttribute('aria-label',L().close)}
 
-  function luz(src){if(foto.getAttribute('src')===src) return; foto.classList.add('off'); var im=new Image(); im.onload=function(){foto.src=src; foto.classList.remove('off')}; im.onerror=function(){foto.classList.remove('off')}; im.src=src}
   function go(n,focus){
     cur=n; regras(); steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
     var fim=n>N;
@@ -863,7 +860,6 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   form.addEventListener('input',function(e){var b=e.target.closest('.ag-q'); if(b) limpa(b)});
   form.addEventListener('change',function(e){
     var t=e.target;
-    if(t.name==='luz') luz(t.dataset.img);
     if(t.name==='idade'||t.name==='tipo') regras();
   });
 
