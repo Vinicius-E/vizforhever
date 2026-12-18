@@ -628,12 +628,12 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
         <div class="ag-q" data-q="cidade"><label class="ag-t" for="ag-cidade"><span data-en="Your city">Sua cidade</span> <small data-en="(optional)">(opcional)</small></label><input id="ag-cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2"></div>
         <fieldset class="ag-q" data-q="hora"><legend class="ag-t"><span data-en="Best time to talk">Melhor horário para conversar</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="hora" value="manha"><span data-en="Morning">Manhã</span></label><label class="ag-opt"><input type="radio" name="hora" value="tarde"><span data-en="Afternoon">Tarde</span></label><label class="ag-opt"><input type="radio" name="hora" value="noite"><span data-en="Evening">Noite</span></label></div></fieldset>
         <fieldset class="ag-q" data-q="uso"><legend class="ag-t"><span data-en="About the use of your photos">Sobre o uso das suas fotos</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="uso" value="pode"><span data-en="You may publish them">Pode publicar</span></label><label class="ag-opt"><input type="radio" name="uso" value="aprovadas"><span data-en="Only the ones I approve">Só as que eu aprovar</span></label><label class="ag-opt"><input type="radio" name="uso" value="nao"><span data-en="Do not publish">Não publicar</span></label></div><p class="ag-dica" data-en="Choosing not to publish includes an exclusivity fee, quoted on request.">Para não publicar há uma taxa de exclusividade, com valor sob consulta.</p></fieldset>
-        <div class="ag-q"><label class="ag-check"><input type="checkbox" name="aceite" required><span data-en="I authorize the use of these answers only to contact me and plan the session. They are kept for 90 days, and I can ask for them to be deleted before that.">Autorizo o uso destas respostas só para o contato e o planejamento do ensaio. Elas ficam guardadas por 90 dias, e posso pedir para apagar antes.</span></label></div>
+        <div class="ag-q"><label class="ag-check"><input type="checkbox" name="aceite" required><span data-en="I authorize the use of these answers only to contact me and plan the session. I can ask for them to be deleted at any time.">Autorizo o uso destas respostas só para o contato e o planejamento do ensaio. Posso pedir para apagar quando quiser.</span></label></div>
       </section>
       <section class="ag-step ag-done" data-step="6" hidden>
         <h2 tabindex="-1" data-en="All set">Tudo certo por aqui</h2>
-        <p class="ag-note" id="ag-envio" role="status" data-en="This is a test version: your answers were not sent or saved. To talk to me now, use WhatsApp.">Esta é uma versão de teste: suas respostas não foram enviadas nem guardadas. Para falar comigo agora, use o WhatsApp.</p>
-        <a class="btn" id="ag-wa" href="https://wa.me/5547996597152" target="_blank" rel="noopener" data-en="Continue on WhatsApp">Continuar no WhatsApp</a>
+        <p class="ag-note" id="ag-envio" role="status" data-en="One more step: tap the button below and send the message. Your answers are already written in it.">Falta um passo: toque no botão abaixo e envie a mensagem. Suas respostas já vão escritas nela.</p>
+        <a class="btn" id="ag-wa" href="https://wa.me/5547996597152" target="_blank" rel="noopener" data-en="Send on WhatsApp">Enviar pelo WhatsApp</a>
         <dl class="ag-resumo" id="ag-resumo"></dl>
       </section>
       </div>
@@ -803,8 +803,8 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   var d=document, ag=d.getElementById('ag'); if(!ag||!ag.showModal) return; /* sem suporte: os botões seguem para o WhatsApp */
   var id=function(x){return d.getElementById(x)}, all=function(s,r){return [].slice.call((r||ag).querySelectorAll(s))};
   var form=id('ag-form'), steps=all('.ag-step'), N=5, cur=1, selecao=false, opener=null, foto=id('ag-foto'), BASE='img/pf-jessica-1499-960.webp';
-  var M={pt:{count:function(n){return 'Etapa '+n+' de '+N},next:'Continuar',last:'Enviar minhas respostas',close:'Fechar formulário',radio:'Escolha uma opção para continuar.',text:'Preencha este campo para continuar.',tel:'Confira o número: ele precisa ter DDD, como (47) 99999-9999.',check:'Marque esta opção para continuar.',msg:function(n){return 'Oi, Heverton! Sou '+n+' e acabei de preencher o formulário do site'+(selecao?' para participar da seleção':'')+'.'}},
-         en:{count:function(n){return 'Step '+n+' of '+N},next:'Continue',last:'Send my answers',close:'Close form',radio:'Choose an option to continue.',text:'Fill in this field to continue.',tel:'Check the number: it needs an area code, like (47) 99999-9999.',check:'Check this box to continue.',msg:function(n){return 'Hi, Heverton! I\'m '+n+' and I just filled in the form on your website'+(selecao?' to join the studio selection':'')+'.'}}};
+  var M={pt:{count:function(n){return 'Etapa '+n+' de '+N},next:'Continuar',last:'Ver minhas respostas',close:'Fechar formulário',radio:'Escolha uma opção para continuar.',text:'Preencha este campo para continuar.',tel:'Confira o número: ele precisa ter DDD, como (47) 99999-9999.',check:'Marque esta opção para continuar.',msg:function(n){return 'Oi, Heverton! Sou '+n+' e acabei de preencher o formulário do site'+(selecao?' para participar da seleção':'')+'.'}},
+         en:{count:function(n){return 'Step '+n+' of '+N},next:'Continue',last:'See my answers',close:'Close form',radio:'Choose an option to continue.',text:'Fill in this field to continue.',tel:'Check the number: it needs an area code, like (47) 99999-9999.',check:'Check this box to continue.',msg:function(n){return 'Hi, Heverton! I\'m '+n+' and I just filled in the form on your website'+(selecao?' to join the studio selection':'')+'.'}}};
   function en(){return d.documentElement.lang.indexOf('en')===0}
   function L(){return en()?M.en:M.pt}
   function idioma(){all('[data-en]').forEach(function(el){if(!el.hasAttribute('data-pt')) el.setAttribute('data-pt',el.textContent); el.textContent=el.getAttribute(en()?'data-en':'data-pt')}); id('ag-close').setAttribute('aria-label',L().close)}
@@ -838,14 +838,12 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
     return !first;
   }
 
-  /* se o envio não der certo, o texto de teste da tela final continua valendo */
+  /* guardar no banco é opcional: enquanto não estiver ligado, vale o envio pelo WhatsApp */
   function aviso(pt,eng){var p=id('ag-envio'); p.setAttribute('data-pt',pt); p.setAttribute('data-en',eng); p.textContent=en()?eng:pt}
   function envia(){
     var itens=all('#ag-resumo>div').map(function(r){return [r.querySelector('dt').textContent,r.querySelector('dd').textContent]});
-    aviso('Enviando suas respostas...','Sending your answers...');
-    var falhou=function(){aviso('Não consegui enviar suas respostas. Me chama pelo WhatsApp, por favor.','I could not send your answers. Please message me on WhatsApp.')};
-    fetch('/api/respostas',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consentimento:true,nome:form.elements.nome.value.trim(),zap:form.elements.zap.value.trim(),respostas:itens})})
-      .then(function(r){if(r.status===503) return aviso('Esta é uma versão de teste: suas respostas não foram enviadas nem guardadas. Para falar comigo agora, use o WhatsApp.','This is a test version: your answers were not sent or saved. To talk to me now, use WhatsApp.'); if(!r.ok) return falhou(); aviso('Recebi suas respostas. Vou te chamar pelo WhatsApp.','I got your answers. I will message you on WhatsApp.')},falhou);
+    aviso('Falta um passo: toque no botão abaixo e envie a mensagem. Suas respostas já vão escritas nela.','One more step: tap the button below and send the message. Your answers are already written in it.');    fetch('/api/respostas',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({consentimento:true,nome:form.elements.nome.value.trim(),zap:form.elements.zap.value.trim(),respostas:itens})})
+      .then(function(r){if(r.ok) aviso('Recebi suas respostas. Vou te chamar pelo WhatsApp.','I got your answers. I will message you on WhatsApp.')},function(){});
   }
 
   function resumo(){
@@ -857,10 +855,11 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       if(multi) v=all('input:checked',b).filter(function(i){return !i.disabled}).map(function(i){return i.parentNode.querySelector('[data-en]').textContent}).join('\n')||(b.hasAttribute('data-livre')?'':en()?'None selected':'Nada marcado');
       if(!v) return;
       var row=d.createElement('div'), dt=d.createElement('dt'), dd=d.createElement('dd');
-      dt.textContent=b.querySelector('legend [data-en],label [data-en]').textContent; dd.textContent=v; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+      row.setAttribute('data-q-nome',b.getAttribute('data-q')); dt.textContent=b.querySelector('legend [data-en],label [data-en]').textContent; dd.textContent=v; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
     });
-    /* a mensagem do WhatsApp leva só o nome: limites e respostas pessoais nunca vão no link */
-    id('ag-wa').href='https://wa.me/5547996597152?text='+encodeURIComponent(L().msg(form.elements.nome.value.trim()));
+    /* as respostas vão escritas na mensagem, que a pessoa lê antes de enviar; o telefone fica de fora porque o WhatsApp já mostra */
+    var linhas=all('#ag-resumo>div').filter(function(r){return r.getAttribute('data-q-nome')!=='zap'}).map(function(r){return '*'+r.querySelector('dt').textContent+'*\n'+r.querySelector('dd').textContent.replace(/\n/g,', ')});
+    id('ag-wa').href='https://wa.me/5547996597152?text='+encodeURIComponent([L().msg(form.elements.nome.value.trim())].concat(linhas).join('\n\n'));
   }
 
   /* menor de 18 não vê nenhum look; lingerie e fantasia só aparecem em ensaio de estúdio */
