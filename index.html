@@ -357,8 +357,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
 .ag-done .btn{margin-top:28px}
 @media(min-width:600px){
   .ag-luzes{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .ag-tipos{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-  .ag-tipos .ag-luz-f{aspect-ratio:3/4}
+  .ag-tipos .ag-luz-f{aspect-ratio:4/5}
   .ag-resumo div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px}
 }
 @media(min-width:1000px){
@@ -403,7 +402,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
         <span class="label">Projeto Estúdio · Estudo de luz</span>
         <h2 id="t-lanc">Seleção de pessoas para fotografia em <em>estúdio</em></h2>
         <p>Estou desenvolvendo meu trabalho no estúdio em Rio dos Cedros e vou selecionar <span class="five">5 pessoas</span> para ensaios de estudo de luz, pose e direção. Retratos com essência, 2 horas sem pressa e sem precisar saber posar: a gente descobre junto o seu melhor ângulo.</p>
-        <a class="btn btn-ghost" data-agendar="selecao" href="https://wa.me/5547996597152?text=Oi%2C%20Heverton!%20Quero%20participar%20da%20sele%C3%A7%C3%A3o%20para%20fotografia%20em%20est%C3%BAdio." target="_blank" rel="noopener">Quero participar da seleção</a>
+        <a class="btn btn-ghost" data-agendar="estudio" data-selecao href="https://wa.me/5547996597152?text=Oi%2C%20Heverton!%20Quero%20participar%20da%20sele%C3%A7%C3%A3o%20para%20fotografia%20em%20est%C3%BAdio." target="_blank" rel="noopener">Quero participar da seleção</a>
       </div>
     </div>
   </section>
@@ -592,7 +591,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       <section class="ag-step" data-step="1">
         <h2 tabindex="-1" id="ag-h" data-en="Which session suits you?">Qual ensaio combina com você?</h2>
         <p class="ag-intro" data-en="5 quick steps. There are no right answers, and you can change your mind at any time.">São 5 etapas rápidas. Não existe resposta certa, e você pode mudar de ideia quando quiser.</p>
-        <fieldset class="ag-q" data-q="tipo"><legend class="ag-t"><span data-en="Type of session">Tipo de ensaio</span></legend><div class="ag-luzes ag-tipos"><label class="ag-luz"><input type="radio" name="tipo" value="estudio" required><span class="ag-luz-f"><img src="img/pf-hadassa-5597-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Studio mood">Mood do estúdio</b><small data-en="Low light, soft shadows">Pouca luz, sombras suaves</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="casal" required><span class="ag-luz-f"><img src="img/pf-hiago-e-michele-1567-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Couple">Casal</b><small data-en="Two people, one story">Duas pessoas, uma história</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="profissional" required><span class="ag-luz-f"><img src="img/pf-petter-3069-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Professional">Profissional</b><small data-en="Your image speaks too">Sua imagem também comunica</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="externo" required><span class="ag-luz-f"><img src="img/pf-petter-e-jana-3590-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Outdoor or pre-wedding">Externo ou pré-wedding</b><small data-en="Natural light, spontaneous gestures">Luz natural, gestos espontâneos</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="selecao" required><span class="ag-luz-f"><img src="img/pf-jessica-1503-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Studio selection">Seleção do estúdio</b><small data-en="5 people for light, posing and direction studies">5 pessoas para estudo de luz, pose e direção</small></span></label></div></fieldset>
+        <fieldset class="ag-q" data-q="tipo"><legend class="ag-t"><span data-en="Type of session">Tipo de ensaio</span></legend><div class="ag-luzes ag-tipos"><label class="ag-luz"><input type="radio" name="tipo" value="estudio" required><span class="ag-luz-f"><img src="img/pf-hadassa-5597-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Studio">Estúdio</b><small data-en="Low light, soft shadows">Pouca luz, sombras suaves</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="casal" required><span class="ag-luz-f"><img src="img/pf-hiago-e-michele-1567-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Couple">Casal</b><small data-en="Two people, one story">Duas pessoas, uma história</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="profissional" required><span class="ag-luz-f"><img src="img/pf-petter-3069-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Professional">Profissional</b><small data-en="Your image speaks too">Sua imagem também comunica</small></span></label><label class="ag-luz"><input type="radio" name="tipo" value="externo" required><span class="ag-luz-f"><img src="img/pf-petter-e-jana-3590-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n"><b data-en="Outdoor">Externo</b><small data-en="Outdoors or pre-wedding, natural light">Ao ar livre ou pré-wedding, luz natural</small></span></label></div></fieldset>
       </section>
       <section class="ag-step" data-step="2" hidden>
         <h2 tabindex="-1" data-en="I’d like to get to know you">Quero te conhecer</h2>
@@ -797,9 +796,9 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
 (function(){
   var d=document, ag=d.getElementById('ag'); if(!ag||!ag.showModal) return; /* sem suporte: os botões seguem para o WhatsApp */
   var id=function(x){return d.getElementById(x)}, all=function(s,r){return [].slice.call((r||ag).querySelectorAll(s))};
-  var form=id('ag-form'), steps=all('.ag-step'), N=5, cur=1, opener=null, foto=id('ag-foto'), BASE='img/pf-jessica-1499-960.webp';
-  var M={pt:{count:function(n){return 'Etapa '+n+' de '+N},next:'Continuar',last:'Ver minhas respostas',close:'Fechar formulário',radio:'Escolha uma opção para continuar.',text:'Preencha este campo para continuar.',tel:'Confira o número: ele precisa ter DDD, como (47) 99999-9999.',check:'Marque esta opção para continuar.',msg:function(n){return 'Oi, Heverton! Sou '+n+' e acabei de preencher o formulário do site.'}},
-         en:{count:function(n){return 'Step '+n+' of '+N},next:'Continue',last:'See my answers',close:'Close form',radio:'Choose an option to continue.',text:'Fill in this field to continue.',tel:'Check the number: it needs an area code, like (47) 99999-9999.',check:'Check this box to continue.',msg:function(n){return 'Hi, Heverton! I\'m '+n+' and I just filled in the form on your website.'}}};
+  var form=id('ag-form'), steps=all('.ag-step'), N=5, cur=1, selecao=false, opener=null, foto=id('ag-foto'), BASE='img/pf-jessica-1499-960.webp';
+  var M={pt:{count:function(n){return 'Etapa '+n+' de '+N},next:'Continuar',last:'Ver minhas respostas',close:'Fechar formulário',radio:'Escolha uma opção para continuar.',text:'Preencha este campo para continuar.',tel:'Confira o número: ele precisa ter DDD, como (47) 99999-9999.',check:'Marque esta opção para continuar.',msg:function(n){return 'Oi, Heverton! Sou '+n+' e acabei de preencher o formulário do site'+(selecao?' para participar da seleção':'')+'.'}},
+         en:{count:function(n){return 'Step '+n+' of '+N},next:'Continue',last:'See my answers',close:'Close form',radio:'Choose an option to continue.',text:'Fill in this field to continue.',tel:'Check the number: it needs an area code, like (47) 99999-9999.',check:'Check this box to continue.',msg:function(n){return 'Hi, Heverton! I\'m '+n+' and I just filled in the form on your website'+(selecao?' to join the studio selection':'')+'.'}}};
   function en(){return d.documentElement.lang.indexOf('en')===0}
   function L(){return en()?M.en:M.pt}
   function idioma(){all('[data-en]').forEach(function(el){if(!el.hasAttribute('data-pt')) el.setAttribute('data-pt',el.textContent); el.textContent=el.getAttribute(en()?'data-en':'data-pt')}); id('ag-close').setAttribute('aria-label',L().close)}
@@ -851,7 +850,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   /* menor de 18 não vê nenhum look; lingerie e fantasia só aparecem em ensaio de estúdio */
   function regras(){
     var idade=form.querySelector('[name=idade]:checked'), tipo=form.querySelector('[name=tipo]:checked');
-    var menor=!!idade&&idade.value==='nao', estudio=!!tipo&&(tipo.value==='estudio'||tipo.value==='selecao');
+    var menor=!!idade&&idade.value==='nao', estudio=!!tipo&&tipo.value==='estudio';
     id('ag-menor').hidden=!menor; id('ag-resp').hidden=!menor; id('ag-responsavel').disabled=!menor;
     all('[data-adulto]').forEach(function(f){f.hidden=menor});
     all('[data-menor]').forEach(function(f){f.hidden=!menor});
@@ -869,7 +868,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
 
   function abre(e){
     if(e.ctrlKey||e.metaKey||e.shiftKey) return;
-    e.preventDefault(); opener=e.currentTarget; idioma();
+    e.preventDefault(); opener=e.currentTarget; selecao=opener.hasAttribute('data-selecao'); idioma();
     if(cur>N){form.reset(); id('ag-resumo').textContent=''; foto.removeAttribute('src'); cur=1}
     if(opener.dataset.agendar) form.querySelector('[name=tipo][value='+opener.dataset.agendar+']').checked=true;
     if(!foto.getAttribute('src')) foto.src=BASE;
