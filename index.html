@@ -245,7 +245,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
 @media(min-width:800px){.foot{grid-template-columns:1.4fr 1fr 1fr;gap:48px}footer{padding-bottom:48px}}
 
 /* fixed whatsapp */
-.wa{position:fixed;z-index:50;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px 12px 16px;background:var(--red);color:var(--black);font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .5s var(--ease),opacity .4s var(--ease),background-color .3s var(--ease)}
+.wa{position:fixed;z-index:50;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;background:var(--red);color:var(--black);font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .5s var(--ease),opacity .4s var(--ease),background-color .3s var(--ease)}
 .wa:hover{background:#f37279}
 .js .wa.away{transform:translateY(140%);opacity:0;pointer-events:none}
 
@@ -296,7 +296,74 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   .js .quote .w{opacity:1}
   .shot-btn:hover img{transform:none}
 }
-.sobre-text p+p{margin-top:14px}.sig{margin-top:28px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);opacity:.7}</style>
+.sobre-text p+p{margin-top:14px}.sig{margin-top:28px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);opacity:.7}
+/* formulário de agendamento */
+.ag{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--black);color:var(--ink);color-scheme:dark}
+.ag-open,.ag-open body{overflow:hidden}
+.ag-grid{height:100%;display:grid}
+.ag-photo{display:none}
+.ag-form{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.ag-top{display:flex;align-items:center;gap:16px;padding:12px var(--pad)}
+.ag-count{flex:none;font-size:13px;color:var(--ink-soft)}
+.ag-bar{flex:1;height:2px;background:var(--line)}
+.ag-bar i{display:block;height:100%;background:var(--red);transform-origin:left;transition:transform .5s var(--ease)}
+.ag-body{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:24px var(--pad) 40px}
+.ag-step{max-width:640px;margin:0 auto;padding:0}
+.ag-step[hidden],.ag [hidden]{display:none}
+.ag-step h2{font-size:clamp(32px,6vw,48px);line-height:1.08;outline:none}
+.ag-step .ag-intro{color:var(--ink-soft);margin-top:12px;max-width:48ch}
+.ag-q{min-width:0;margin:32px 0 0;padding:0;border:0}
+.ag-t{display:block;padding:0;margin-bottom:12px;font-size:17px;font-weight:600;line-height:1.4}
+.ag-t small{font-size:14px;font-weight:400;color:var(--ink-soft)}
+.ag-q input[type=text],.ag-q input[type=tel],.ag-q textarea{display:block;width:100%;min-height:52px;padding:13px 16px;background:var(--panel);color:var(--ink);border:1px solid rgba(241,241,237,.42);border-radius:2px;font:400 17px/1.5 var(--sans)}
+.ag-q textarea{min-height:104px;resize:vertical}
+.ag-q input:focus-visible,.ag-q textarea:focus-visible{outline-offset:1px}
+.ag-q [aria-invalid=true]{border-color:var(--red)}
+.ag-opts{display:flex;flex-wrap:wrap;gap:10px}
+.ag-opt{position:relative;display:inline-flex}
+.ag-opt input,.ag-luz input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ag-opt span{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid rgba(241,241,237,.42);border-radius:2px;font-size:16px;line-height:1.3;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.ag-opt:hover span{border-color:var(--ink)}
+.ag-opt input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--black);font-weight:600}
+.ag-opt input:focus-visible+span,.ag-luz input:focus-visible~.ag-luz-f{outline:2px solid var(--red);outline-offset:3px}
+.ag-luzes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ag-luz{position:relative;display:block}
+.ag-luz-f{display:block;overflow:hidden;background:var(--panel);aspect-ratio:4/5}
+.ag-luz-f img{width:100%;height:100%;object-fit:cover;filter:brightness(.72);transition:filter .6s var(--ease)}
+.ag-luz:hover img,.ag-luz input:checked~.ag-luz-f img{filter:none}
+.ag-luz-n{display:block;padding-top:9px;border-top:3px solid transparent;font-size:15px;line-height:1.35}
+.ag-luz input:checked~.ag-luz-n{border-color:var(--red);font-weight:600}
+.ag-topa{display:grid;gap:10px;margin:0;padding:18px 0;border:0;border-bottom:1px solid var(--line);min-width:0}
+.ag-topa legend{float:left;width:100%;padding:0;font-size:16px;line-height:1.4}
+.ag-topa .ag-opts{clear:both;gap:8px}
+.ag-topa .ag-opt span{min-height:44px;padding:8px 14px;font-size:15px}
+.ag-note{margin-top:14px;padding:14px 16px;background:var(--panel);font-size:15px;line-height:1.5}
+.ag-err{margin-top:8px;font-size:15px;color:var(--red)}
+.ag-check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;cursor:pointer}
+.ag-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--red)}
+.ag-foot{display:flex;justify-content:space-between;gap:12px;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ag-foot .btn,.ag-done .btn{border:0;font-family:var(--sans);cursor:pointer}
+.ag-foot .btn-ghost{border:1px solid var(--line)}
+.ag-next{margin-left:auto}
+.ag-resumo{margin:28px 0 0}
+.ag-resumo div{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag-resumo dt{font-size:14px;color:var(--ink-soft)}
+.ag-resumo dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.ag-done .btn{margin-top:28px}
+@media(min-width:600px){
+  .ag-luzes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ag-topa{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px}
+  .ag-topa legend{float:left;width:auto}.ag-topa .ag-opts{clear:none;flex-wrap:nowrap}
+  .ag-resumo div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px}
+}
+@media(min-width:1000px){
+  .ag-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .ag-photo{display:block;position:relative;overflow:hidden;min-height:0;background:#050505}
+  .ag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .7s var(--ease)}
+  .ag-photo img.off{filter:brightness(.1)}
+  .ag-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--black))}
+}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -310,7 +377,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
     <a href="#como-funciona">Como funciona</a>
     <a href="#bastidores">Bastidores</a>
   </nav>
-  <a class="nav-cta" href="https://wa.me/5547996597152" target="_blank" rel="noopener">Agendar</a>
+  <a class="nav-cta" data-agendar href="https://wa.me/5547996597152" target="_blank" rel="noopener">Agendar</a>
 </header>
 
 <main id="topo">
@@ -320,7 +387,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       <span class="label">Heverton Salvador · Fotografia</span>
       <h1>Retratos com<br><em>essência</em></h1>
       <p class="lede">Onde você só precisa estar presente.<br>Ensaio&nbsp;feminino, casal e profissional em Rio dos Cedros/SC e região.</p>
-      <a class="btn" id="hero-cta" href="https://wa.me/5547996597152" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z"/></svg> Agendar pelo WhatsApp</a>
+      <a class="btn" id="hero-cta" data-agendar href="https://wa.me/5547996597152" target="_blank" rel="noopener">Agendar meu ensaio</a>
       <p class="hero-meta">Timbó, Blumenau e Vale do Itajaí</p>
     </div>
   </section>
@@ -332,7 +399,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
         <span class="label">Projeto Estúdio · Estudo de luz</span>
         <h2 id="t-lanc">Seleção de pessoas para fotografia em <em>estúdio</em></h2>
         <p>Estou desenvolvendo meu trabalho no estúdio em Rio dos Cedros e vou selecionar <span class="five">5 pessoas</span> para ensaios de estudo de luz, pose e direção. Retratos com essência, 2 horas sem pressa e sem precisar saber posar: a gente descobre junto o seu melhor ângulo.</p>
-        <a class="btn btn-ghost" href="https://wa.me/5547996597152?text=Oi%2C%20Heverton!%20Quero%20participar%20da%20sele%C3%A7%C3%A3o%20para%20fotografia%20em%20est%C3%BAdio." target="_blank" rel="noopener">Quero participar da seleção</a>
+        <a class="btn btn-ghost" data-agendar="selecao" href="https://wa.me/5547996597152?text=Oi%2C%20Heverton!%20Quero%20participar%20da%20sele%C3%A7%C3%A3o%20para%20fotografia%20em%20est%C3%BAdio." target="_blank" rel="noopener">Quero participar da seleção</a>
       </div>
     </div>
   </section>
@@ -433,7 +500,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
         <span class="label">Passo a passo</span>
         <h2 class="h2" id="t-como">Como funciona um ensaio <em>comigo</em></h2>
       </div>
-      <ol class="steps"><li class="step"><span class="step-n" aria-hidden="true">01</span><h3>A conversa</h3><p>Tudo começa com um papo pelo WhatsApp. Você me conta o que quer transmitir, onde vai usar as fotos e qual estilo combina com você.</p><span class="label step-k">Como funciona · 1/6</span></li><li class="step"><span class="step-n" aria-hidden="true">02</span><h3>O briefing</h3><p>Antes do ensaio, preparo um briefing pensado só para você: buscamos referências que combinam com o seu jeito e montamos a proposta de looks, cores e luz do seu ensaio.</p><span class="label step-k">Como funciona · 2/6</span></li><li class="step"><span class="step-n" aria-hidden="true">03</span><h3>O dia do ensaio</h3><p>Duas horas ou mais, sem pressa. Você não precisa saber posar: descobrimos juntos o seu melhor potencial.</p><span class="label step-k">Como funciona · 3/6</span></li><li class="step"><span class="step-n" aria-hidden="true">04</span><h3>A escolha</h3><p>Eu faço a curadoria das melhores fotos e você escolhe as suas favoritas a partir dessa pré-seleção.</p><span class="label step-k">Como funciona · 4/6</span></li><li class="step"><span class="step-n" aria-hidden="true">05</span><h3>A entrega</h3><p>Fotos editadas em até 7 dias, com o tratamento VIZFORHEVER. Pacotes a partir de 10 fotos.</p><span class="label step-k">Como funciona · 5/6</span></li><li class="step"><span class="step-n" aria-hidden="true">06</span><h3>Valores e reserva</h3><p>Valores sob consulta, de acordo com o tipo de ensaio. A data fica reservada com um sinal.</p><span class="label step-k">Como funciona · 6/6</span></li></ol>
+      <ol class="steps"><li class="step"><span class="step-n" aria-hidden="true">01</span><h3>A conversa</h3><p>Tudo começa com algumas perguntas rápidas aqui no site e um papo pelo WhatsApp. Você me conta o que quer transmitir, onde vai usar as fotos e qual estilo combina com você.</p><span class="label step-k">Como funciona · 1/6</span></li><li class="step"><span class="step-n" aria-hidden="true">02</span><h3>O briefing</h3><p>Antes do ensaio, preparo um briefing pensado só para você: buscamos referências que combinam com o seu jeito e montamos a proposta de looks, cores e luz do seu ensaio.</p><span class="label step-k">Como funciona · 2/6</span></li><li class="step"><span class="step-n" aria-hidden="true">03</span><h3>O dia do ensaio</h3><p>Duas horas ou mais, sem pressa. Você não precisa saber posar: descobrimos juntos o seu melhor potencial.</p><span class="label step-k">Como funciona · 3/6</span></li><li class="step"><span class="step-n" aria-hidden="true">04</span><h3>A escolha</h3><p>Eu faço a curadoria das melhores fotos e você escolhe as suas favoritas a partir dessa pré-seleção.</p><span class="label step-k">Como funciona · 4/6</span></li><li class="step"><span class="step-n" aria-hidden="true">05</span><h3>A entrega</h3><p>Fotos editadas em até 7 dias, com o tratamento VIZFORHEVER. Pacotes a partir de 10 fotos.</p><span class="label step-k">Como funciona · 5/6</span></li><li class="step"><span class="step-n" aria-hidden="true">06</span><h3>Valores e reserva</h3><p>Valores sob consulta, de acordo com o tipo de ensaio. A data fica reservada com um sinal.</p><span class="label step-k">Como funciona · 6/6</span></li></ol>
     </div>
   </section>
 
@@ -461,8 +528,8 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       <div class="final-copy">
         <span class="label">Agenda aberta</span>
         <h2 id="t-final">Vamos marcar o seu <em>ensaio</em>?</h2>
-        <p>Toque no botão e me chama no WhatsApp. Valores sob consulta, de acordo com o tipo de ensaio.</p>
-        <a class="btn" id="final-cta" href="https://wa.me/5547996597152" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z"/></svg> Agendar pelo WhatsApp</a>
+        <p>Responda a algumas perguntas rápidas e a gente continua no WhatsApp. Valores sob consulta, de acordo com o tipo de ensaio.</p>
+        <a class="btn" id="final-cta" data-agendar href="https://wa.me/5547996597152" target="_blank" rel="noopener">Agendar meu ensaio</a>
       </div>
     </div>
   </section>
@@ -498,7 +565,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   </div>
 </footer>
 
-<a class="wa away" id="wa" href="https://wa.me/5547996597152" target="_blank" rel="noopener" aria-label="Agendar ensaio pelo WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z"/></svg> Agendar</a>
+<a class="wa away" id="wa" data-agendar href="https://wa.me/5547996597152" target="_blank" rel="noopener" aria-label="Agendar ensaio">Agendar</a>
 
 <dialog class="lb" id="lb" aria-label="Foto ampliada">
   <div class="lb-inner">
@@ -509,6 +576,65 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
       <p class="lb-cap"><b id="lb-title"></b><span id="lb-type"></span></p>
       <button class="lb-btn" type="button" id="lb-next" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
     </div>
+  </div>
+</dialog>
+
+<dialog class="ag" id="ag" aria-labelledby="ag-h">
+  <div class="ag-grid">
+    <div class="ag-photo" aria-hidden="true"><img id="ag-foto" alt=""></div>
+    <form class="ag-form" id="ag-form" novalidate autocomplete="on">
+      <div class="ag-top"><span class="ag-count" id="ag-count" aria-live="polite"></span><div class="ag-bar" aria-hidden="true"><i id="ag-prog"></i></div><button class="lb-btn" type="button" id="ag-close" aria-label="Fechar formulário"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></div>
+      <div class="ag-body" id="ag-body">
+      <section class="ag-step" data-step="1">
+        <h2 tabindex="-1" id="ag-h" data-en="Which session suits you?">Qual ensaio combina com você?</h2>
+        <p class="ag-intro" data-en="5 quick steps. There are no right answers, and you can change your mind at any time.">São 5 etapas rápidas. Não existe resposta certa, e você pode mudar de ideia quando quiser.</p>
+        <fieldset class="ag-q" data-q="tipo"><legend class="ag-t"><span data-en="Type of session">Tipo de ensaio</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="tipo" value="estudio" required><span data-en="Studio">Estúdio</span></label><label class="ag-opt"><input type="radio" name="tipo" value="casal" required><span data-en="Couple">Casal</span></label><label class="ag-opt"><input type="radio" name="tipo" value="profissional" required><span data-en="Professional">Profissional</span></label><label class="ag-opt"><input type="radio" name="tipo" value="externo" required><span data-en="Outdoor or pre-wedding">Externo ou pré-wedding</span></label><label class="ag-opt"><input type="radio" name="tipo" value="selecao" required><span data-en="Studio selection">Seleção do estúdio</span></label></div></fieldset>
+      </section>
+      <section class="ag-step" data-step="2" hidden>
+        <h2 tabindex="-1" data-en="I’d like to get to know you">Quero te conhecer</h2>
+        <p class="ag-intro" data-en="Share only what you feel comfortable sharing.">Conte só o que se sentir bem em contar.</p>
+        <div class="ag-q" data-q="nome"><label class="ag-t" for="ag-nome"><span data-en="What should I call you?">Como posso te chamar?</span></label><input id="ag-nome" name="nome" type="text" maxlength="80" required autocomplete="given-name"></div>
+        <fieldset class="ag-q" data-q="idade"><legend class="ag-t"><span data-en="Is everyone being photographed 18 or older?">Quem vai ser fotografado tem 18 anos ou mais?</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="idade" value="sim" required><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="idade" value="nao" required><span data-en="No">Não</span></label></div><div class="ag-note" id="ag-menor" hidden><p data-en="In that case, a parent or legal guardian fills this in, authorizes the session and attends it.">Nesse caso, quem preenche é o pai, a mãe ou o responsável legal, que também autoriza e acompanha o ensaio.</p></div></fieldset>
+        <div class="ag-q" id="ag-resp" hidden data-q="responsavel"><label class="ag-t" for="ag-responsavel"><span data-en="Guardian’s name">Nome do responsável</span></label><input id="ag-responsavel" name="responsavel" type="text" maxlength="80" disabled required autocomplete="name"></div>
+        <fieldset class="ag-q" data-q="antes"><legend class="ag-t"><span data-en="Have you done a photo session before?">Já fez um ensaio antes?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="antes" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="antes" value="nao"><span data-en="No, this is my first">Não, será o primeiro</span></label></div></fieldset>
+        <div class="ag-q" data-q="sobre"><label class="ag-t" for="ag-sobre"><span data-en="Tell me a little about yourself and what you enjoy">Me conta um pouco de você e do que gosta</span> <small data-en="(optional)">(opcional)</small></label><textarea id="ag-sobre" name="sobre" rows="3" maxlength="600"></textarea></div>
+      </section>
+      <section class="ag-step" data-step="3" hidden>
+        <h2 tabindex="-1" data-en="How do you picture yourself?">Como você se imagina na foto?</h2>
+        <p class="ag-intro" data-en="My work is intimate and minimalist. Choose what feels most like you.">Meu trabalho é íntimo e minimalista. Escolha o que mais parece com você.</p>
+        <fieldset class="ag-q" data-q="luz"><legend class="ag-t"><span data-en="Which light feels like you?">Qual luz parece com você?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-luzes"><label class="ag-luz"><input type="radio" name="luz" value="baixa" data-img="img/pf-hadassa-5597-960.webp"><span class="ag-luz-f"><img src="img/pf-hadassa-5597-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Low and dramatic">Baixa e dramática</span></label><label class="ag-luz"><input type="radio" name="luz" value="suave" data-img="img/pf-jenifer-2290-960.webp"><span class="ag-luz-f"><img src="img/pf-jenifer-2290-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Soft and close">Suave e próxima</span></label><label class="ag-luz"><input type="radio" name="luz" value="pb" data-img="img/pf-taiana-6465-960.webp"><span class="ag-luz-f"><img src="img/pf-taiana-6465-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Black and white">Preto e branco</span></label><label class="ag-luz"><input type="radio" name="luz" value="natural" data-img="img/pf-taiana-1868-960.webp"><span class="ag-luz-f"><img src="img/pf-taiana-1868-480.webp" alt="" loading="lazy" decoding="async"></span><span class="ag-luz-n" data-en="Natural, outdoors">Natural, ao ar livre</span></label></div></fieldset>
+        <fieldset class="ag-q" data-q="sentir"><legend class="ag-t"><span data-en="How do you want to feel when you see yourself?">Como quer se sentir ao se ver?</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="sentir" value="forca"><span data-en="Strong">Com força</span></label><label class="ag-opt"><input type="radio" name="sentir" value="serenidade"><span data-en="Serene">Com serenidade</span></label><label class="ag-opt"><input type="radio" name="sentir" value="elegancia"><span data-en="Elegant">Com elegância</span></label><label class="ag-opt"><input type="radio" name="sentir" value="misterio"><span data-en="Mysterious">Com mistério</span></label><label class="ag-opt"><input type="radio" name="sentir" value="natural"><span data-en="Naturally me">Do meu jeito natural</span></label></div></fieldset>
+        <div class="ag-q" data-q="falta"><label class="ag-t" for="ag-falta"><span data-en="What must your session include?">O que não pode faltar no seu ensaio?</span> <small data-en="(optional)">(opcional)</small></label><textarea id="ag-falta" name="falta" rows="3" maxlength="600"></textarea></div>
+      </section>
+      <section class="ag-step" data-step="4" hidden>
+        <h2 tabindex="-1" data-en="What are you comfortable with?">O que você topa?</h2>
+        <p class="ag-intro" data-en="“No” means no, and I respect that. If you’re unsure, choose “Let’s talk”. We’ll confirm everything again before the session.">“Não” é não, e eu respeito. Se ficar em dúvida, escolha “Quero conversar”. Antes do ensaio, a gente confirma tudo de novo.</p><div class="ag-q">
+        <fieldset class="ag-topa" data-q="sombra"><legend><span data-en="Low light, with part of the face in shadow">Luz baixa, com parte do rosto na sombra</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="sombra" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="sombra" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="sombra" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset>
+        <fieldset class="ag-topa" data-q="close"><legend><span data-en="Close-up of the face">Close no rosto</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="close" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="close" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="close" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset>
+        <fieldset class="ag-topa" data-q="t_pb"><legend><span data-en="Black and white photos">Fotos em preto e branco</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="t_pb" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="t_pb" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="t_pb" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset>
+        <fieldset class="ag-topa" data-q="make" data-adulto><legend><span data-en="Bold lipstick or makeup">Batom ou maquiagem marcante</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="make" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="make" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="make" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset>
+        <fieldset class="ag-topa" data-q="ombros" data-adulto><legend><span data-en="Bare shoulders or back">Ombros ou costas à mostra</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="ombros" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="ombros" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="ombros" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset>
+        <fieldset class="ag-topa" data-q="toque" data-adulto><legend><span data-en="Me adjusting your pose by touch, always asking first">Que eu ajuste sua pose com toque, sempre avisando antes</span></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="toque" value="sim"><span data-en="Yes">Sim</span></label><label class="ag-opt"><input type="radio" name="toque" value="nao"><span data-en="No">Não</span></label><label class="ag-opt"><input type="radio" name="toque" value="conversar"><span data-en="Let’s talk">Quero conversar</span></label></div></fieldset></div>
+        <div class="ag-q" data-q="limite"><label class="ag-t" for="ag-limite"><span data-en="Is there anything you don’t want?">Tem algo que você não quer?</span> <small data-en="(optional)">(opcional)</small></label><textarea id="ag-limite" name="limite" rows="3" maxlength="600"></textarea></div>
+      </section>
+      <section class="ag-step" data-step="5" hidden>
+        <h2 tabindex="-1" data-en="Where can I reach you?">Onde eu te chamo?</h2>
+        <p class="ag-intro" data-en="I’ll reply on WhatsApp to arrange the date, price and details.">Eu respondo pelo WhatsApp para combinar data, valores e detalhes.</p>
+        <div class="ag-q" data-q="zap"><label class="ag-t" for="ag-zap"><span data-en="Your WhatsApp, with area code">Seu WhatsApp, com DDD</span></label><input id="ag-zap" name="zap" type="tel" maxlength="24" required autocomplete="tel" inputmode="tel" placeholder="(47) 99999-9999"></div>
+        <div class="ag-q" data-q="cidade"><label class="ag-t" for="ag-cidade"><span data-en="Your city">Sua cidade</span> <small data-en="(optional)">(opcional)</small></label><input id="ag-cidade" name="cidade" type="text" maxlength="80" autocomplete="address-level2"></div>
+        <fieldset class="ag-q" data-q="hora"><legend class="ag-t"><span data-en="Best time to talk">Melhor horário para conversar</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="hora" value="manha"><span data-en="Morning">Manhã</span></label><label class="ag-opt"><input type="radio" name="hora" value="tarde"><span data-en="Afternoon">Tarde</span></label><label class="ag-opt"><input type="radio" name="hora" value="noite"><span data-en="Evening">Noite</span></label></div></fieldset>
+        <fieldset class="ag-q" data-q="uso"><legend class="ag-t"><span data-en="About the use of your photos">Sobre o uso das suas fotos</span> <small data-en="(optional)">(opcional)</small></legend><div class="ag-opts"><label class="ag-opt"><input type="radio" name="uso" value="so"><span data-en="Only for me">Só para mim</span></label><label class="ag-opt"><input type="radio" name="uso" value="pode"><span data-en="You may publish them">Pode publicar</span></label><label class="ag-opt"><input type="radio" name="uso" value="depois"><span data-en="I’ll decide after seeing them">Decido depois de ver</span></label></div></fieldset>
+        <div class="ag-q"><label class="ag-check"><input type="checkbox" name="aceite" required><span data-en="I authorize the use of these answers only to contact me and plan the session. I can ask for them to be deleted at any time.">Autorizo o uso destas respostas só para o contato e o planejamento do ensaio. Posso pedir para apagar quando quiser.</span></label></div>
+      </section>
+      <section class="ag-step ag-done" data-step="6" hidden>
+        <h2 tabindex="-1" data-en="All set">Tudo certo por aqui</h2>
+        <p class="ag-note" data-en="This is a test version: your answers were not sent or saved. To talk to me now, use WhatsApp.">Esta é uma versão de teste: suas respostas não foram enviadas nem guardadas. Para falar comigo agora, use o WhatsApp.</p>
+        <a class="btn" id="ag-wa" href="https://wa.me/5547996597152" target="_blank" rel="noopener" data-en="Continue on WhatsApp">Continuar no WhatsApp</a>
+        <dl class="ag-resumo" id="ag-resumo"></dl>
+      </section>
+      </div>
+      <div class="ag-foot" id="ag-foot"><button class="btn btn-ghost" type="button" id="ag-back" data-en="Back">Voltar</button><button class="btn ag-next" type="submit" id="ag-next">Continuar</button></div>
+    </form>
   </div>
 </dialog>
 
@@ -538,7 +664,7 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   } else wa.classList.remove('away');
 
   /* idioma: originais em PT ficam no HTML; EN vem do dicionário */
-  var EN={"sel": [[".nav-links a:nth-child(1)", "Portfolio"], [".nav-links a:nth-child(2)", "About"], [".nav-links a:nth-child(3)", "How it works"], [".nav-links a:nth-child(4)", "Behind the scenes"], [".nav > .nav-cta", "Book"], [".skip", "Skip to portfolio"], [".hero-copy .label", "Heverton Salvador · Photography"], [".hero h1", "Portraits with<br><em>essence<\/em>"], [".hero .lede", "Where all you need is to be present.<br>Women's, couples and professional sessions in Rio dos Cedros/SC, Brazil, and nearby."], ["#hero-cta", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z\"/><\/svg> Book on WhatsApp"], [".hero-meta", "Timbó, Blumenau and the Itajaí Valley"], [".launch-copy .label", "Studio Project · Light study"], ["#t-lanc", "Selecting people for <em>studio<\/em> photography"], [".launch-copy p", "I'm developing my studio work in Rio dos Cedros and I'll select <span class=\"five\">5 people<\/span> for light, posing and direction study sessions. Portraits with essence, 2 unhurried hours and no need to know how to pose: we find your best angle together."], [".launch-copy .btn", "I want to join the selection"], ["#t-port", "Every face asks for its own <em>light<\/em>."], [".filter[data-f=\"todos\"]", "All"], [".filter[data-f=\"estudio\"]", "Studio"], [".filter[data-f=\"casais\"]", "Couples"], [".filter[data-f=\"profissional\"]", "Professional"], [".filter[data-f=\"externos\"]", "Outdoor and pre-wedding"], [".sobre-copy > .label", "About"], ["#t-sobre", "Nice to meet you, I'm <em>Heverton<\/em>."], [".sobre-text", "<p>I photograph people in Rio dos Cedros/SC with an intimate, minimalist eye: low light, soft shadows and nothing beyond the essential.<\/p><p>Today I live photography as a daily study, and every session is also a lab for light, posing and direction.<\/p><p>Before each session, I put together a brief with references made just for you. In the studio, I guide every step. All you need is to be present.<\/p>"], [".sig", "VIZ from visão, vision · FOREVER · H for Heverton"], [".quote-block > .label", "How I work"], ["#quote", "You don't need to know how to pose. Together we discover your full <em>potential<\/em>."], [".facts li:nth-child(1)", "Sessions of 2 hours or more, no rush."], [".facts li:nth-child(2)", "A brief with references made just for you."], [".facts li:nth-child(3)", "Edited photos within 7 days."], [".quote-side .btn", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z\"/><\/svg> Message me on WhatsApp"], [".como-head .label", "Step by step"], ["#t-como", "How a session with <em>me<\/em> works"], [".bast-head .label", "The studio on a session day"], ["#t-bast", "Behind the <em>scenes<\/em>"], [".bast-head .nav-cta", "See more on Instagram"], [".final-copy .label", "Bookings open"], ["#t-final", "Shall we book your <em>session<\/em>?"], [".final-copy p", "Tap the button and message me on WhatsApp. Prices on request, depending on the type of session."], ["#final-cta", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z\"/><\/svg> Book on WhatsApp"], ["#foot-tag", "Heverton Salvador · Photography.<br>Rio dos Cedros/SC, Brazil, and region."], ["#foot-nav", "Navigation"], ["#foot-contact", "Contact"], [".foot-col a[href=\"#portfolio\"]", "Portfolio"], [".foot-col a[href=\"#sobre\"]", "About"], [".foot-col a[href=\"#como-funciona\"]", "How it works"], [".foot-col a[href=\"#bastidores\"]", "Behind the scenes"], ["#foot-copy", "© 2026 VIZFORHEVER. Photos by Heverton Salvador."], ["#wa", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z\"/><\/svg> Book"], [".step:nth-child(1) h3", "The conversation"], [".step:nth-child(1) p", "It all starts with a chat on WhatsApp. You tell me what you want to convey, where the photos will be used and which style suits you."], [".step:nth-child(1) .step-k", "How it works · 1/6"], [".step:nth-child(2) h3", "The brief"], [".step:nth-child(2) p", "Before the session, I prepare a brief made just for you: we look for references that match who you are and put together the looks, colors and light for your session."], [".step:nth-child(2) .step-k", "How it works · 2/6"], [".step:nth-child(3) h3", "The day of the session"], [".step:nth-child(3) p", "Two hours or more, no rush. You don't need to know how to pose: together we discover your full potential."], [".step:nth-child(3) .step-k", "How it works · 3/6"], [".step:nth-child(4) h3", "The selection"], [".step:nth-child(4) p", "I curate the best photos and you choose your favorites from that pre-selection."], [".step:nth-child(4) .step-k", "How it works · 4/6"], [".step:nth-child(5) h3", "The delivery"], [".step:nth-child(5) p", "Edited photos within 7 days, with the VIZFORHEVER treatment. Packages start at 10 photos."], [".step:nth-child(5) .step-k", "How it works · 5/6"], [".step:nth-child(6) h3", "Prices and booking"], [".step:nth-child(6) p", "Prices on request, depending on the type of session. Your date is reserved with a deposit."], [".step:nth-child(6) .step-k", "How it works · 6/6"]], "attr": [[".filters", "aria-label", "Filter portfolio by category"], [".nav-links", "aria-label", "Sections"], [".logo[aria-label]", "aria-label", "VIZFORHEVER, home"], [".reel", "aria-label", "Behind the scenes photos, scroll sideways"], [".reel img", "alt", "Behind the scenes of a studio session"], ["#wa", "aria-label", "Book a session on WhatsApp"], ["#lb", "aria-label", "Enlarged photo"], ["#lb-close", "aria-label", "Close"], ["#lb-prev", "aria-label", "Previous photo"], ["#lb-next", "aria-label", "Next photo"], [".hero-img", "alt", "Studio portrait with low, dramatic light: Hadassa, wearing red lipstick, against a black background"], [".launch-media img", "alt", "Heverton Salvador in black and white, with the camera covering half of his face"], [".sobre-media img", "alt", "Heverton Salvador holding his camera against a dark background"], [".final-media img", "alt", "Studio portrait: Jessica, with red lipstick and red nails, against a dark background"], ["footer nav", "aria-label", "Footer"]], "title": "VIZFORHEVER · Heverton Salvador, portrait photographer", "port": "Portfolio", "more": "Show more photos", "cats": {"todos": "All", "estudio": "Studio", "casais": "Couples", "profissional": "Professional", "externos": "Outdoor and pre-wedding"}, "lines": {"todos": "Portraits with essence in Rio dos Cedros and nearby.", "estudio": "In the studio, light doesn't just illuminate: it builds the mood.", "casais": "Two people, one story.", "profissional": "The way you present yourself also says who you are.", "externos": "Late afternoon light, spontaneous gestures and a story that was already there."}, "types": {"Ensaio pessoal": "Personal session", "Ensaio de casal": "Couple session", "Pré-wedding": "Pre-wedding", "Ensaio em estúdio": "Studio session", "Retrato profissional": "Professional portrait", "Pré-formatura": "Graduation session", "Retratos em preto e branco": "Black and white portraits", "Retrato": "Portrait", "Casais": "Couples", "Ensaio externo": "Outdoor session", "Autorretrato": "Self-portrait"}};
+  var EN={"sel": [[".nav-links a:nth-child(1)", "Portfolio"], [".nav-links a:nth-child(2)", "About"], [".nav-links a:nth-child(3)", "How it works"], [".nav-links a:nth-child(4)", "Behind the scenes"], [".nav > .nav-cta", "Book"], [".skip", "Skip to portfolio"], [".hero-copy .label", "Heverton Salvador · Photography"], [".hero h1", "Portraits with<br><em>essence<\/em>"], [".hero .lede", "Where all you need is to be present.<br>Women's, couples and professional sessions in Rio dos Cedros/SC, Brazil, and nearby."], ["#hero-cta", "Book my session"], [".hero-meta", "Timbó, Blumenau and the Itajaí Valley"], [".launch-copy .label", "Studio Project · Light study"], ["#t-lanc", "Selecting people for <em>studio<\/em> photography"], [".launch-copy p", "I'm developing my studio work in Rio dos Cedros and I'll select <span class=\"five\">5 people<\/span> for light, posing and direction study sessions. Portraits with essence, 2 unhurried hours and no need to know how to pose: we find your best angle together."], [".launch-copy .btn", "I want to join the selection"], ["#t-port", "Every face asks for its own <em>light<\/em>."], [".filter[data-f=\"todos\"]", "All"], [".filter[data-f=\"estudio\"]", "Studio"], [".filter[data-f=\"casais\"]", "Couples"], [".filter[data-f=\"profissional\"]", "Professional"], [".filter[data-f=\"externos\"]", "Outdoor and pre-wedding"], [".sobre-copy > .label", "About"], ["#t-sobre", "Nice to meet you, I'm <em>Heverton<\/em>."], [".sobre-text", "<p>I photograph people in Rio dos Cedros/SC with an intimate, minimalist eye: low light, soft shadows and nothing beyond the essential.<\/p><p>Today I live photography as a daily study, and every session is also a lab for light, posing and direction.<\/p><p>Before each session, I put together a brief with references made just for you. In the studio, I guide every step. All you need is to be present.<\/p>"], [".sig", "VIZ from visão, vision · FOREVER · H for Heverton"], [".quote-block > .label", "How I work"], ["#quote", "You don't need to know how to pose. Together we discover your full <em>potential<\/em>."], [".facts li:nth-child(1)", "Sessions of 2 hours or more, no rush."], [".facts li:nth-child(2)", "A brief with references made just for you."], [".facts li:nth-child(3)", "Edited photos within 7 days."], [".quote-side .btn", "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.12 8.12 0 0 1 6.9 12.42 8.13 8.13 0 0 1-10.9 2.72l-.4-.23-3.02.88.9-2.93-.26-.42A8.12 8.12 0 0 1 12.04 3.8Zm-3.3 3.9c-.2 0-.5.07-.77.36-.26.3-1 1-1 2.4 0 1.42 1.03 2.8 1.18 2.98.14.2 2.02 3.1 4.9 4.33 2.4 1.03 2.9.83 3.42.78.52-.05 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33-.29-.15-1.68-.83-1.94-.92-.26-.1-.45-.15-.64.14-.19.29-.74.92-.9 1.11-.17.2-.34.22-.62.08-.29-.15-1.21-.45-2.3-1.43a8.6 8.6 0 0 1-1.6-1.98c-.17-.29-.02-.44.12-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.63-1.56-.88-2.13-.22-.52-.45-.53-.64-.54l-.55-.01Z\"/><\/svg> Message me on WhatsApp"], [".como-head .label", "Step by step"], ["#t-como", "How a session with <em>me<\/em> works"], [".bast-head .label", "The studio on a session day"], ["#t-bast", "Behind the <em>scenes<\/em>"], [".bast-head .nav-cta", "See more on Instagram"], [".final-copy .label", "Bookings open"], ["#t-final", "Shall we book your <em>session<\/em>?"], [".final-copy p", "Answer a few quick questions and we’ll continue on WhatsApp. Prices on request, depending on the type of session."], ["#final-cta", "Book my session"], ["#foot-tag", "Heverton Salvador · Photography.<br>Rio dos Cedros/SC, Brazil, and region."], ["#foot-nav", "Navigation"], ["#foot-contact", "Contact"], [".foot-col a[href=\"#portfolio\"]", "Portfolio"], [".foot-col a[href=\"#sobre\"]", "About"], [".foot-col a[href=\"#como-funciona\"]", "How it works"], [".foot-col a[href=\"#bastidores\"]", "Behind the scenes"], ["#foot-copy", "© 2026 VIZFORHEVER. Photos by Heverton Salvador."], ["#wa", "Book"], [".step:nth-child(1) h3", "The conversation"], [".step:nth-child(1) p", "It all starts with a few quick questions here and a chat on WhatsApp. You tell me what you want to convey, where the photos will be used and which style suits you."], [".step:nth-child(1) .step-k", "How it works · 1/6"], [".step:nth-child(2) h3", "The brief"], [".step:nth-child(2) p", "Before the session, I prepare a brief made just for you: we look for references that match who you are and put together the looks, colors and light for your session."], [".step:nth-child(2) .step-k", "How it works · 2/6"], [".step:nth-child(3) h3", "The day of the session"], [".step:nth-child(3) p", "Two hours or more, no rush. You don't need to know how to pose: together we discover your full potential."], [".step:nth-child(3) .step-k", "How it works · 3/6"], [".step:nth-child(4) h3", "The selection"], [".step:nth-child(4) p", "I curate the best photos and you choose your favorites from that pre-selection."], [".step:nth-child(4) .step-k", "How it works · 4/6"], [".step:nth-child(5) h3", "The delivery"], [".step:nth-child(5) p", "Edited photos within 7 days, with the VIZFORHEVER treatment. Packages start at 10 photos."], [".step:nth-child(5) .step-k", "How it works · 5/6"], [".step:nth-child(6) h3", "Prices and booking"], [".step:nth-child(6) p", "Prices on request, depending on the type of session. Your date is reserved with a deposit."], [".step:nth-child(6) .step-k", "How it works · 6/6"]], "attr": [[".filters", "aria-label", "Filter portfolio by category"], [".nav-links", "aria-label", "Sections"], [".logo[aria-label]", "aria-label", "VIZFORHEVER, home"], [".reel", "aria-label", "Behind the scenes photos, scroll sideways"], [".reel img", "alt", "Behind the scenes of a studio session"], ["#wa", "aria-label", "Book a session"], ["#lb", "aria-label", "Enlarged photo"], ["#lb-close", "aria-label", "Close"], ["#lb-prev", "aria-label", "Previous photo"], ["#lb-next", "aria-label", "Next photo"], [".hero-img", "alt", "Studio portrait with low, dramatic light: Hadassa, wearing red lipstick, against a black background"], [".launch-media img", "alt", "Heverton Salvador in black and white, with the camera covering half of his face"], [".sobre-media img", "alt", "Heverton Salvador holding his camera against a dark background"], [".final-media img", "alt", "Studio portrait: Jessica, with red lipstick and red nails, against a dark background"], ["footer nav", "aria-label", "Footer"]], "title": "VIZFORHEVER · Heverton Salvador, portrait photographer", "port": "Portfolio", "more": "Show more photos", "cats": {"todos": "All", "estudio": "Studio", "casais": "Couples", "profissional": "Professional", "externos": "Outdoor and pre-wedding"}, "lines": {"todos": "Portraits with essence in Rio dos Cedros and nearby.", "estudio": "In the studio, light doesn't just illuminate: it builds the mood.", "casais": "Two people, one story.", "profissional": "The way you present yourself also says who you are.", "externos": "Late afternoon light, spontaneous gestures and a story that was already there."}, "types": {"Ensaio pessoal": "Personal session", "Ensaio de casal": "Couple session", "Pré-wedding": "Pre-wedding", "Ensaio em estúdio": "Studio session", "Retrato profissional": "Professional portrait", "Pré-formatura": "Graduation session", "Retratos em preto e branco": "Black and white portraits", "Retrato": "Portrait", "Casais": "Couples", "Ensaio externo": "Outdoor session", "Autorretrato": "Self-portrait"}};
   var PT={title:document.title,port:'Portfólio',more:'Ver mais fotos',cats:{todos:'Todos',estudio:'Estúdio',casais:'Casais',profissional:'Profissional',externos:'Externos e pré-wedding'},lines:{todos:'Retratos com essência em Rio dos Cedros e região.',estudio:'No estúdio, a luz não só ilumina: ela constrói o clima.',casais:'Duas pessoas, uma história.',profissional:'A forma como você se apresenta também comunica quem você é.',externos:'Luz de fim de tarde, gestos espontâneos e uma história que já estava ali.'}};
   var lang='pt', F='todos', expanded=false, FIRST=16;
   var orig=EN.sel.map(function(e){var el=$(e[0]);return el?el.innerHTML:null});
@@ -665,6 +791,88 @@ footer{padding:56px 0 120px;font-size:14px;color:var(--ink-soft);background:line
   var x0=null;
   lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',function(e){if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1),dx<0?1:-1); x0=null},{passive:true});
+})();
+</script>
+<script>
+/* formulário de agendamento. Versão de teste: nada é enviado nem guardado, as respostas só existem na tela. */
+(function(){
+  var d=document, ag=d.getElementById('ag'); if(!ag||!ag.showModal) return; /* sem suporte: os botões seguem para o WhatsApp */
+  var id=function(x){return d.getElementById(x)}, all=function(s,r){return [].slice.call((r||ag).querySelectorAll(s))};
+  var form=id('ag-form'), steps=all('.ag-step'), N=5, cur=1, opener=null, foto=id('ag-foto'), BASE='img/pf-jessica-1499-960.webp';
+  var M={pt:{count:function(n){return 'Etapa '+n+' de '+N},next:'Continuar',last:'Ver minhas respostas',close:'Fechar formulário',radio:'Escolha uma opção para continuar.',text:'Preencha este campo para continuar.',tel:'Confira o número: ele precisa ter DDD, como (47) 99999-9999.',check:'Marque esta opção para continuar.',msg:function(n){return 'Oi, Heverton! Sou '+n+' e acabei de preencher o formulário do site.'}},
+         en:{count:function(n){return 'Step '+n+' of '+N},next:'Continue',last:'See my answers',close:'Close form',radio:'Choose an option to continue.',text:'Fill in this field to continue.',tel:'Check the number: it needs an area code, like (47) 99999-9999.',check:'Check this box to continue.',msg:function(n){return 'Hi, Heverton! I\'m '+n+' and I just filled in the form on your website.'}}};
+  function en(){return d.documentElement.lang.indexOf('en')===0}
+  function L(){return en()?M.en:M.pt}
+  function idioma(){all('[data-en]').forEach(function(el){if(!el.hasAttribute('data-pt')) el.setAttribute('data-pt',el.textContent); el.textContent=el.getAttribute(en()?'data-en':'data-pt')}); id('ag-close').setAttribute('aria-label',L().close)}
+
+  function luz(src){if(foto.getAttribute('src')===src) return; foto.classList.add('off'); var im=new Image(); im.onload=function(){foto.src=src; foto.classList.remove('off')}; im.onerror=function(){foto.classList.remove('off')}; im.src=src}
+  function go(n,focus){
+    cur=n; steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
+    var fim=n>N;
+    id('ag-count').textContent=fim?'':L().count(n); id('ag-prog').style.transform='scaleX('+Math.min(n,N)/N+')';
+    id('ag-back').hidden=n===1; id('ag-foot').hidden=fim; id('ag-next').textContent=n===N?L().last:L().next;
+    id('ag-body').scrollTop=0;
+    if(focus) steps[n-1].querySelector('h2').focus({preventScroll:true});
+  }
+
+  function limpa(box){var e=box.querySelector('.ag-err'); if(e) e.remove(); all('[aria-invalid]',box).forEach(function(i){i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby')})}
+  function tel(v){var n=v.replace(/\D/g,'').length; return n>=10&&n<=15}
+  function valida(){
+    var first=null;
+    all('.ag-q',steps[cur-1]).forEach(function(box){
+      limpa(box); var i=box.querySelector('[required]'); if(!i||i.disabled||box.hidden) return;
+      var m=L(), err='';
+      if(i.type==='radio'){if(!box.querySelector('input:checked')) err=m.radio}
+      else if(i.type==='checkbox'){if(!i.checked) err=m.check}
+      else if(!i.value.trim()) err=m.text;
+      else if(i.type==='tel'&&!tel(i.value)) err=m.tel;
+      if(!err) return;
+      var p=d.createElement('p'); p.className='ag-err'; p.id='ag-err-'+i.name; p.textContent=err; box.appendChild(p);
+      all('input',box).forEach(function(x){x.setAttribute('aria-invalid','true'); x.setAttribute('aria-describedby',p.id)});
+      first=first||i;
+    });
+    if(first) first.focus();
+    return !first;
+  }
+
+  function resumo(){
+    var dl=id('ag-resumo'); dl.textContent='';
+    all('[data-q]').forEach(function(b){
+      if(b.hidden||b.disabled) return;
+      var c=b.querySelector('input:checked'), t=b.querySelector('input[type=text],input[type=tel],textarea');
+      var v=c?c.parentNode.querySelector('[data-en]').textContent:(t?t.value.trim():''); if(!v) return;
+      var row=d.createElement('div'), dt=d.createElement('dt'), dd=d.createElement('dd');
+      dt.textContent=b.querySelector('legend [data-en],label [data-en]').textContent; dd.textContent=v; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+    /* a mensagem do WhatsApp leva só o nome: limites e respostas pessoais nunca vão no link */
+    id('ag-wa').href='https://wa.me/5547996597152?text='+encodeURIComponent(L().msg(form.elements.nome.value.trim()));
+  }
+
+  form.addEventListener('submit',function(e){e.preventDefault(); if(cur>N||!valida()) return; if(cur===N) resumo(); go(cur+1,true)});
+  id('ag-back').addEventListener('click',function(){go(cur-1,true)});
+  form.addEventListener('input',function(e){var b=e.target.closest('.ag-q'); if(b) limpa(b)});
+  form.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.name==='luz') luz(t.dataset.img);
+    if(t.name==='idade'){
+      var menor=t.value==='nao'; id('ag-menor').hidden=!menor; id('ag-resp').hidden=!menor; id('ag-responsavel').disabled=!menor;
+      all('[data-adulto]').forEach(function(f){f.hidden=menor; f.disabled=menor});
+    }
+  });
+
+  function abre(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault(); opener=e.currentTarget; idioma();
+    if(cur>N){form.reset(); id('ag-menor').hidden=true; id('ag-resp').hidden=true; id('ag-responsavel').disabled=true; all('[data-adulto]').forEach(function(f){f.hidden=false; f.disabled=false}); id('ag-resumo').textContent=''; foto.removeAttribute('src'); cur=1}
+    if(opener.dataset.agendar) form.querySelector('[name=tipo][value='+opener.dataset.agendar+']').checked=true;
+    if(!foto.getAttribute('src')) foto.src=BASE;
+    ag.showModal(); d.documentElement.classList.add('ag-open'); go(cur,true);
+    history.pushState({ag:1},''); /* o "voltar" do celular fecha o formulário em vez de sair do site */
+  }
+  all('[data-agendar]',d).forEach(function(a){a.addEventListener('click',abre)});
+  id('ag-close').addEventListener('click',function(){ag.close()});
+  addEventListener('popstate',function(){if(ag.open) ag.close()});
+  ag.addEventListener('close',function(){d.documentElement.classList.remove('ag-open'); if(history.state&&history.state.ag) history.back(); if(opener) opener.focus({preventScroll:true})});
 })();
 </script>
 </body>
